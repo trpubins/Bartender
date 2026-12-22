@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Old Fashioned",
+    "spiritBase": "Whiskey",
+    "category": "Stirred",
+    "glass": "Old Fashioned",
+    "instructions": "Place sugar cube in glass and saturate with bitters. Add a splash of water and muddle. Fill glass with whiskey and stir. Add a large ice cube and garnish with orange twist.",
+    "ingredients": "{\"sugar\": \"1 cube\", \"bitters\": \"2 dashes\", \"whiskey\": \"2 oz\"}",
+    "favorite": false
+  },
+  {
+    "name": "Martini",
+    "spiritBase": "Gin",
+    "category": "Shaken",
+    "glass": "Cocktail glass",
+    "instructions": "Stir gin and vermouth with ice. Strain into chilled glass. Garnish with olive or lemon twist.",
+    "ingredients": "{\"gin\": \"2.5 oz\", \"vermouth\": \"0.5 oz\"}",
+    "favorite": false
+  },
+  {
+    "name": "Daiquiri",
+    "spiritBase": "Rum",
+    "category": "Shaken",
+    "glass": "Cocktail glass",
+    "instructions": "Combine all ingredients with ice and shake. Strain into a chilled glass.",
+    "ingredients": "{\"white rum\": \"2 oz\", \"lime juice\": \"1 oz\", \"simple syrup\": \"0.5 oz\"}",
+    "favorite": false
+  },
+  {
+    "name": "Mojito",
+    "spiritBase": "Rum",
+    "category": "Shaken",
+    "glass": "Highball",
+    "instructions": "Muddle mint leaves with lime juice and sugar. Add rum and fill with club soda. Stir gently and garnish with mint sprig.",
+    "ingredients": "{\"white rum\": \"2 oz\", \"lime juice\": \"1 oz\", \"simple syrup\": \"0.5 oz\", \"mint\": \"6-8 leaves\", \"club soda\": \"top up\"}",
+    "favorite": false
+  },
+  {
+    "name": "Margarita",
+    "spiritBase": "Tequila",
+    "category": "Shaken",
+    "glass": "Rocks glass",
+    "instructions": "Rim glass with salt. Combine tequila, lime juice, and triple sec with ice and shake. Strain into prepared glass over ice.",
+    "ingredients": "{\"tequila\": \"2 oz\", \"lime juice\": \"1 oz\", \"triple sec\": \"0.5 oz\"}",
+    "favorite": false
+  },
+  {
+    "name": "Negroni",
+    "spiritBase": "Gin",
+    "category": "Stirred",
+    "glass": "Old Fashioned",
+    "instructions": "Stir all ingredients with ice. Strain into glass over large ice cube. Garnish with orange twist.",
+    "ingredients": "{\"gin\": \"1 oz\", \"campari\": \"1 oz\", \"sweet vermouth\": \"1 oz\"}",
+    "favorite": false
+  },
+  {
+    "name": "Espresso Martini",
+    "spiritBase": "Vodka",
+    "category": "Shaken",
+    "glass": "Cocktail glass",
+    "instructions": "Shake all ingredients with ice. Strain into chilled glass. garnish with coffee beans.",
+    "ingredients": "{\"vodka\": \"2 oz\", \"coffee liqueur\": \"0.5 oz\", \"espresso\": \"1 oz\", \"simple syrup\": \"0.25 oz\"}",
+    "favorite": false
+  },
+  {
+    "name": "Whiskey Sour",
+    "spiritBase": "Whiskey",
+    "category": "Shaken",
+    "glass": "Old Fashioned",
+    "instructions": "Shake all ingredients with ice. Strain into glass over ice. Garnish with cherry and orange slice.",
+    "ingredients": "{\"bourbon\": \"2 oz\", \"lemon juice\": \"0.75 oz\", \"simple syrup\": \"0.5 oz\", \"egg white\": \"optional\"}",
+    "favorite": false
+  },
+  {
+    "name": "Piña Colada",
+    "spiritBase": "Rum",
+    "category": "Shaken",
+    "glass": "Highball",
+    "instructions": "Blend all ingredients with ice until smooth. Pour into glass and garnish with pineapple and cherry.",
+    "ingredients": "{\"white rum\": \"2 oz\", \"pineapple juice\": \"3 oz\", \"coconut cream\": \"1 oz\"}",
+    "favorite": false
+  },
+  {
+    "name": "Aperol Spritz",
+    "spiritBase": "Aperol",
+    "category": "Built",
+    "glass": "Wine glass",
+    "instructions": "Fill glass with ice. Add Aperol, then Prosecco, then a splash of soda water. Stir gently. Garnish with orange slice.",
+    "ingredients": "{\"aperol\": \"3 oz\", \"prosecco\": \"3 oz\", \"soda water\": \"1 splash\"}",
+    "favorite": false
+  },
+  {
+    "name": "Gin and Tonic",
+    "spiritBase": "Gin",
+    "category": "Built",
+    "glass": "Highball",
+    "instructions": "Fill glass with ice. Add gin, then top with tonic water. Stir gently and garnish with lime wedge.",
+    "ingredients": "{\"gin\": \"2 oz\", \"tonic water\": \"top up\", \"lime\": \"wedge\"}",
+    "favorite": false
+  },
+  {
+    "name": "Bloody Mary",
+    "spiritBase": "Vodka",
+    "category": "Built",
+    "glass": "Highball",
+    "instructions": "Stir all ingredients with ice. Strain into glass over ice. Garnish with celery and lemon wedge.",
+    "ingredients": "{\"vodka\": \"2 oz\", \"tomato juice\": \"4 oz\", \"lemon juice\": \"0.5 oz\", \"worcestershire\": \"dash\", \"tabasco\": \"dash\", \"salt\": \"to taste\"}",
+    "favorite": false
+  }
+]

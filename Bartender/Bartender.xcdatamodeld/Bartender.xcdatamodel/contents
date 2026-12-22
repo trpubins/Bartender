@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="1" systemVersion="11A491" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="false" userDefinedModelVersionIdentifier="">
+    <entity name="Cocktail" representedClassName="Cocktail" syncable="YES" codeGenerationType="class">
+        <attribute name="name" attributeType="String"/>
+        <attribute name="spiritBase" attributeType="String" optional="YES"/>
+        <attribute name="category" attributeType="String" optional="YES"/>
+        <attribute name="glass" attributeType="String" optional="YES"/>
+        <attribute name="instructions" attributeType="String" optional="YES"/>
+        <attribute name="ingredients" attributeType="String" optional="YES"/>
+        <attribute name="favorite" attributeType="Boolean" usesScalarValueType="YES" defaultValueString="NO"/>
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
+    </entity>
+    <elements>
+        <element name="Cocktail" positionX="-63" positionY="-18" width="128" height="184"/>
+    </elements>
+</model>
