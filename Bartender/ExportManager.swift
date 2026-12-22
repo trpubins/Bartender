@@ -3,31 +3,41 @@
 //  Bartender
 //
 //  Created by jarvis-boi on 12/21/26.
-//
+//  Updated by jarvis-boi on 12/22/26.
 
 import Foundation
-import SwiftUI
 import CoreData
 
 struct ExportManager {
+    struct ExportCocktail: Codable {
+        let name: String
+        let spiritBase: String?
+        let category: String?
+        let glass: String?
+        let instructions: String?
+        let ingredients: String?
+        let favorite: Bool
+        let createdAt: String?
+    }
+    
     static func exportCocktails(to context: NSManagedObjectContext) -> String? {
         let request: NSFetchRequest<Cocktail> = Cocktail.fetchRequest()
         
         do {
             let cocktails = try context.fetch(request)
-            var exportData: [[String: Any]] = []
+            var exportData: [ExportCocktail] = []
             
             for cocktail in cocktails {
-                let entry: [String: Any] = [
-                    "name": cocktail.name ?? "",
-                    "spiritBase": cocktail.spiritBase ?? "",
-                    "category": cocktail.category ?? "",
-                    "glass": cocktail.glass ?? "",
-                    "instructions": cocktail.instructions ?? "",
-                    "ingredients": cocktail.ingredients ?? "",
-                    "favorite": cocktail.favorite,
-                    "createdAt": cocktail.createdAt?.description ?? ""
-                ]
+                let entry = ExportCocktail(
+                    name: cocktail.name ?? "",
+                    spiritBase: cocktail.spiritBase,
+                    category: cocktail.category,
+                    glass: cocktail.glass,
+                    instructions: cocktail.instructions,
+                    ingredients: cocktail.ingredients,
+                    favorite: cocktail.favorite,
+                    createdAt: cocktail.createdAt?.description
+                )
                 exportData.append(entry)
             }
             
@@ -45,37 +55,31 @@ struct ExportManager {
             return nil
         }
     }
-}
-
-struct ExportButton: View {
-    let context: NSManagedObjectContext
-    @State private var showShareSheet = false
-    @State private var exportText = ""
     
-    var body: some View {
-        Button(action: exportAndShare) {
-            Label("Export Cocktails", systemImage: "square.and.arrow.up")
+    static func importCocktails(from jsonStr: String, into context: NSManagedObjectContext) -> Bool {
+        guard let data = jsonStr.data(using: .utf8),
+              let json = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else {
+            return false
         }
-        .sheet(isPresented: $showShareSheet) {
-            ShareSheet(items: [exportText])
+        
+        for cocktailData in json {
+            let cocktail = Cocktail(context: context)
+            cocktail.name = cocktailData["name"] as? String
+            cocktail.spiritBase = cocktailData["spiritBase"] as? String
+            cocktail.category = cocktailData["category"] as? String
+            cocktail.glass = cocktailData["glass"] as? String
+            cocktail.instructions = cocktailData["instructions"] as? String
+            cocktail.ingredients = cocktailData["ingredients"] as? String
+            cocktail.favorite = cocktailData["favorite"] as? Bool ?? false
+            cocktail.createdAt = Date()
+        }
+        
+        do {
+            try context.save()
+            return true
+        } catch {
+            print("Import error: \(error)")
+            return false
         }
     }
-    
-    private func exportAndShare() {
-        if let jsonStr = ExportManager.exportCocktails(to: context) {
-            exportText = jsonStr
-            showShareSheet = true
-        }
-    }
-}
-
-struct ShareSheet: UIViewControllerRepresentable {
-    let items: [Any]
-    
-    func makeUIViewController(context: Context) -> UIActivityViewController {
-        let controller = UIActivityViewController(activityItems: items, applicationActivities: nil)
-        return controller
-    }
-    
-    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
