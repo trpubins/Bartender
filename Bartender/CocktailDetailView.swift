@@ -113,6 +113,10 @@ struct CocktailDetailView: View {
         .sheet(isPresented: $showShareSheet) {
             ShareSheet(items: [cocktail.shareText()])
         }
+        .onAppear {
+            // Log drink when view appears
+            DrinkHistoryManager.logDrink(cocktail, to: viewContext)
+        }
     }
     
     private func triggerHaptic() {

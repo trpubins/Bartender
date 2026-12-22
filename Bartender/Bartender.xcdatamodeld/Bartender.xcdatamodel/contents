@@ -10,7 +10,13 @@
         <attribute name="favorite" attributeType="Boolean" usesScalarValueType="YES" defaultValueString="NO"/>
         <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
     </entity>
+    <entity name="DrinkLog" representedClassName="DrinkLog" syncable="YES" codeGenerationType="class">
+        <attribute name="cocktailName" attributeType="String" optional="YES"/>
+        <attribute name="timestamp" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="cocktailId" attributeType="String" optional="YES"/>
+    </entity>
     <elements>
         <element name="Cocktail" positionX="-63" positionY="-18" width="128" height="184"/>
+        <element name="DrinkLog" positionX="150" positionY="20" width="128" height="184"/>
     </elements>
 </model>
