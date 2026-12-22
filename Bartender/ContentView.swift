@@ -13,41 +13,113 @@ struct ContentView: View {
 
     @State private var didFailWithError = false
     @State private var errorMessage = ""
-
+    
+    @State private var searchTerm = ""
+    @State private var selectedCategoryFilter = "All"
+    @State private var selectedSpiritFilter = "All"
+    @State private var showFavoritesOnly = false
+    
     @FetchRequest(
         sortDescriptors: [NSSortDescriptor(keyPath: \Cocktail.name, ascending: true)],
         animation: .default)
-    private var cocktails: FetchedResults<Cocktail>
+    private var allCocktails: FetchedResults<Cocktail>
+    
+    private var filteredCocktails: [Cocktail] {
+        let cocktails = allCocktails
+        
+        return cocktails.filter { cocktail in
+            // Favorite filter
+            if showFavoritesOnly && !cocktail.favorite {
+                return false
+            }
+            
+            // Spirit base filter
+            if selectedSpiritFilter != "All" {
+                if cocktail.spiritBase != selectedSpiritFilter {
+                    return false
+                }
+            }
+            
+            // Category filter
+            if selectedCategoryFilter != "All" {
+                if cocktail.category != selectedCategoryFilter {
+                    return false
+                }
+            }
+            
+            // Search filter
+            if !searchTerm.isEmpty {
+                let nameMatches = cocktail.name?.lowercased().contains(searchTerm.lowercased()) ?? false
+                let spiritMatches = cocktail.spiritBase?.lowercased().contains(searchTerm.lowercased()) ?? false
+                
+                let ingredientMatches = cocktail.ingredients?.lowercased().contains(searchTerm.lowercased()) ?? false
+                
+                if !nameMatches && !spiritMatches && !ingredientMatches {
+                    return false
+                }
+            }
+            
+            return true
+        }
+    }
 
     var body: some View {
-        List {
-            ForEach(cocktails) { cocktail in
-                VStack(alignment: .leading) {
-                    Text(cocktail.name ?? "Untitled")
-                        .font(.headline)
-                    if let category = cocktail.category {
-                        Text(category)
-                            .font(.subheadline)
+        NavigationView {
+            List {
+                ForEach(filteredCocktails) { cocktail in
+                    NavigationLink(destination: CocktailDetailView(cocktail: cocktail)) {
+                        VStack(alignment: .leading) {
+                            Text(cocktail.name ?? "Untitled")
+                                .font(.headline)
+                            if let category = cocktail.category {
+                                Text(category)
+                                    .font(.subheadline)
+                                    .foregroundColor(.secondary)
+                            }
+                        }
+                    }
+                }
+                .onDelete(perform: deleteCocktails)
+            }
+            .navigationTitle("Bartender")
+            .toolbar {
+                #if os(iOS)
+                EditButton()
+                #endif
+
+                Button(action: addCocktail) {
+                    Label("Add Cocktail", systemImage: "plus")
+                }
+            }
+            .alert("Error", isPresented: $didFailWithError) {
+                Button("OK", role: .cancel) { }
+            } message: {
+                Text(errorMessage)
+            }
+            .overlay {
+                if filteredCocktails.isEmpty {
+                    VStack(spacing: 20) {
+                        Image(systemName: "martini")
+                            .font(.system(size: 60))
+                            .foregroundColor(.gray)
+                        Text("No cocktails found")
+                            .font(.headline)
                             .foregroundColor(.secondary)
                     }
                 }
             }
-            .onDelete(perform: deleteCocktails)
         }
-        .toolbar {
-            #if os(iOS)
-            EditButton()
-            #endif
-
-            Button(action: addCocktail) {
-                Label("Add Cocktail", systemImage: "plus")
-            }
-        }
-        .alert("Error", isPresented: $didFailWithError) {
-            Button("OK", role: .cancel) { }
-        } message: {
-            Text(errorMessage)
-        }
+        .onAppear(perform: loadData)
+    }
+    
+    private func loadData() {
+        // Pre-populate filter options
+        let spirits = Set(allCocktails.compactMap { $0.spiritBase }).sorted()
+        let categories = Set(allCocktails.compactMap { $0.category }).sorted()
+        
+        // Store for future use if needed
+        let _ = spirits
+        let _ = categories
     }
 
     private func addCocktail() {
@@ -67,7 +139,7 @@ struct ContentView: View {
 
     private func deleteCocktails(offsets: IndexSet) {
         withAnimation {
-            offsets.map { cocktails[$0] }.forEach(viewContext.delete)
+            offsets.map { filteredCocktails[$0] }.forEach(viewContext.delete)
 
             do {
                 try viewContext.save()

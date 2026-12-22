@@ -13,6 +13,7 @@
 		BF51B17B261F94AB0007DFB5 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BF51B17A261F94AB0007DFB5 /* Preview Assets.xcassets */; };
 		BF51B17D261F94AB0007DFB5 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF51B17C261F94AB0007DFB5 /* Persistence.swift */; };
 		BF51B188261F94AB0007DFB5 /* SeedManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF51B187261F94AB0007DFB5 /* SeedManager.swift */; };
+		BF51B18C019180 /* CocktailDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF51B18B019180 /* CocktailDetailView.swift */; };
 		BF51B180261F94AB0007DFB5 /* Bartender.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = BF51B17E261F94AB0007DFB5 /* Bartender.xcdatamodeld */; };
 /* End PBXBuildFile section */
 
@@ -24,6 +25,7 @@
 		BF51B17A261F94AB0007DFB5 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		BF51B17C261F94AB0007DFB5 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
 		BF51B187261F94AB0007DFB5 /* SeedManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bartender/SeedManager.swift"; sourceTree = "<group>"; };
+		BF51B18B019180 /* CocktailDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bartender/CocktailDetailView.swift"; sourceTree = "<group>"; };
 		BF51B17F261F94AB0007DFB5 /* Bartender.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Bartender.xcdatamodel; sourceTree = "<group>"; };
 		BF51B181261F94AB0007DFB5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -148,6 +150,7 @@
 			files = (
 				BF51B17D261F94AB0007DFB5 /* Persistence.swift in Sources */,
 				BF51B188261F94AB0007DFB5 /* SeedManager.swift in Sources */,
+				BF51B18C019180 /* CocktailDetailView.swift in Sources */,
 				BF51B180261F94AB0007DFB5 /* Bartender.xcdatamodeld in Sources */,
 				BF51B176261F94A90007DFB5 /* ContentView.swift in Sources */,
 				BF51B174261F94A90007DFB5 /* BartenderApp.swift in Sources */,
