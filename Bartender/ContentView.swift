@@ -105,6 +105,11 @@ struct ContentView: View {
                         Text("No cocktails found")
                             .font(.headline)
                             .foregroundColor(.secondary)
+                        if !searchTerm.isEmpty {
+                            Text("Try adjusting your search or filters")
+                                .font(.subheadline)
+                                .foregroundColor(.secondary)
+                        }
                     }
                 }
             }

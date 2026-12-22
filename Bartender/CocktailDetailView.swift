@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import AudioToolbox
 
 struct CocktailDetailView: View {
     let cocktail: Cocktail
@@ -114,6 +115,11 @@ struct CocktailDetailView: View {
         }
     }
     
+    private func triggerHaptic() {
+        let generator = UIImpactFeedbackGenerator(style: .medium)
+        generator.impactOccurred()
+    }
+    
     private func parseIngredients(_ jsonStr: String) -> [String: String] {
         guard let data = jsonStr.data(using: .utf8),
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: String] else {
@@ -123,6 +129,7 @@ struct CocktailDetailView: View {
     }
     
     private func toggleFavorite() {
+        triggerHaptic()
         isFavorite.toggle()
         cocktail.favorite = isFavorite
         
