@@ -1,0 +1,35 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "Build and install to connected device"
+  lane :deploy do
+    build_app(
+      scheme: "Bartender",
+      workspace: "Bartender.xcworkspace",
+      output_directory: "./build"
+    )
+    
+    # Install to connected device
+    sh "xcrun simctl install booted ./build/Bartender.app" if ENV["DEVICE"]
+    
+    # Or open for manual deployment
+    UI.message("Build complete! Use Xcode to deploy to your device.")
+  end
+
+  desc "Run tests on simulator"
+  lane :test do
+    run_tests(
+      scheme: "Bartender",
+      device: "iPhone 15"
+    )
+  end
+
+  desc "Archive and open in Xcode for deployment"
+  lane :archive do
+    archive_app(
+      scheme: "Bartender",
+      export_method: "development"
+    )
+    UI.message("Archive created! Open in Xcode Organizer to deploy.")
+  end
+end
