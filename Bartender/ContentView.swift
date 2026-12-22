@@ -90,6 +90,11 @@ struct ContentView: View {
                 Button(action: addCocktail) {
                     Label("Add Cocktail", systemImage: "plus")
                 }
+                
+                // Theme toggle button
+                Button(action: { ThemeManager.toggleTheme() }) {
+                    Image(systemName: ThemeManager.current == .dark ? "moon.fill" : "sun.max.fill")
+                }
             }
             .alert("Error", isPresented: $didFailWithError) {
                 Button("OK", role: .cancel) { }
@@ -158,6 +163,7 @@ struct ContentView: View {
 
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
-        ContentView().environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
+        let context = PersistenceController.preview.container.viewContext
+        return ContentView().environment(\.managedObjectContext, context)
     }
 }

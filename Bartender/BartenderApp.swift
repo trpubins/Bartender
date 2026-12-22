@@ -15,6 +15,7 @@ struct BartenderApp: App {
         WindowGroup {
             ContentView()
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
+                .preferredColorScheme(ThemeManager.applyTheme())
         }
     }
 }
